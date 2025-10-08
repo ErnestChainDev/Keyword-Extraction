@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Keyword Extraction & Text Mining Demo 🔍</title>
+
+<style>
+/* ===== GLOBAL STYLES ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+body {
+  background: linear-gradient(135deg, #d9e9ff, #f4f6ff, #f0eaff);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  color: #222;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+  position: absolute;
+  top: 1rem;
+  width: 90%;
+  max-width: 1100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1.5rem;
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+nav h2 {
+  font-weight: 700;
+  color: #004c97;
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.2rem;
+}
+nav ul li {
+  cursor: pointer;
+  padding: 6px 14px;
+  border-radius: 20px;
+  transition: 0.3s;
+}
+nav ul li:hover {
+  background-color: rgba(255,255,255,0.3);
+}
+
+/* ===== MAIN CARD ===== */
+.container {
+  width: 95%;
+  max-width: 1100px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  display: flex;
+  overflow: hidden;
+  margin-top: 5rem;
+}
+
+/* LEFT SIDE: Illustration Placeholder */
+.left-panel {
+  flex: 1.2;
+  background: linear-gradient(145deg, #cbe0ff, #e9eaff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+.left-panel img {
+  width: 80%;
+  border-radius: 20px;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.1));
+}
+
+/* RIGHT SIDE: Text Mining UI */
+.right-panel {
+  flex: 1.8;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.right-panel h1 {
+  font-size: 2rem;
+  color: #002f6c;
+  margin-bottom: 0.6rem;
+}
+.right-panel h1 span {
+  background: linear-gradient(90deg, #0066ff, #a36bff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.right-panel p {
+  color: #444;
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+  max-width: 90%;
+}
+
+textarea {
+  width: 100%;
+  height: 140px;
+  border-radius: 14px;
+  border: none;
+  padding: 12px;
+  resize: vertical;
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 0.95rem;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+textarea:focus {
+  outline: 2px solid #80bfff;
+}
+
+.controls {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+select {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(255,255,255,0.7);
+  font-size: 0.9rem;
+}
+button {
+  background: linear-gradient(135deg, #007bff, #7f57ff);
+  border: none;
+  color: white;
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* ===== TABLE ===== */
+table {
+  width: 100%;
+  margin-top: 1.5rem;
+  border-collapse: collapse;
+  background: rgba(255,255,255,0.6);
+  border-radius: 10px;
+  overflow: hidden;
+}
+th, td {
+  padding: 10px;
+  text-align: left;
+}
+th {
+  background: linear-gradient(90deg, #007bff, #a36bff);
+  color: white;
+}
+tr:nth-child(even) {
+  background-color: rgba(255,255,255,0.5);
+}
+
+/* ===== ABOUT SECTION ===== */
+.about-section {
+  margin-top: 2rem;
+  background: rgba(255,255,255,0.6);
+  border-radius: 14px;
+  padding: 1.5rem;
+  backdrop-filter: blur(10px);
+}
+.about-section h3 {
+  color: #004c97;
+  margin-bottom: 0.8rem;
+}
+.about-section ul {
+  padding-left: 1.5rem;
+}
+.about-section li {
+  margin-bottom: 0.4rem;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  margin-top: 2rem;
+  color: #444;
+  font-size: 0.9rem;
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION BAR ===== -->
+<nav>
+  <h2>🔍 Text Miner</h2>
+  <ul>
+    <li>Home</li>
+    <li>About</li>
+    <li>Explore</li>
+    <li>Profile</li>
+  </ul>
+</nav>
+
+<!-- ===== MAIN CARD ===== -->
+<div class="container">
+  <div class="left-panel">
+    <img src="https://cdn-icons-png.flaticon.com/512/4712/4712035.png" alt="Illustration" />
+  </div>
+
+  <div class="right-panel">
+    <h1>Unleash your <span>Text Mining</span> Exploration</h1>
+    <p>Discover insights by extracting key terms using <strong>TF-IDF</strong> and <strong>RAKE</strong> algorithms — transforming unstructured text into meaningful data.</p>
+
+    <textarea id="inputText" placeholder="Paste or type your text here..."></textarea>
+
+    <div class="controls">
+      <label for="algorithm">Algorithm:</label>
+      <select id="algorithm">
+        <option value="tfidf">TF-IDF (Approximation)</option>
+        <option value="rake">RAKE (Simplified)</option>
+      </select>
+      <button onclick="extractKeywords()">Extract Keywords</button>
+    </div>
+
+    <table id="resultTable">
+      <thead>
+        <tr><th>Keyword</th><th>Score</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <button id="downloadBtn" style="display:none;" onclick="downloadCSV()">📥 Download CSV</button>
+
+    <div class="about-section">
+      <h3>📘 About This Project</h3>
+      <p>This project demonstrates the application of <strong>Text Mining Techniques</strong> including:</p>
+      <ul>
+        <li><strong>Preprocessing</strong> – Cleaning and normalizing text.</li>
+        <li><strong>Feature Extraction</strong> – TF-IDF & RAKE keyword scoring.</li>
+        <li><strong>Modeling</strong> – Representing word importance numerically.</li>
+        <li><strong>Evaluation</strong> – Ranking keywords by relevance.</li>
+        <li><strong>Visualization</strong> – Presenting results in a structured table.</li>
+      </ul>
+      <p>💡 Designed with JavaScript & CSS Glassmorphism for an elegant visual experience.</p>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  © 2025 Text Mining Demonstration | Develop by ErnestChainDev ✨
+</div>
+
+<!-- ===== JAVASCRIPT LOGIC ===== -->
+<script>
+const stopwords = new Set([
+  "a","an","and","the","to","of","in","on","for","is","are","was","were",
+  "this","that","it","as","at","by","be","or","from","with","about","into",
+  "one","two","three","four","five","six","seven","eight","nine","ten",
+  "using","sample","fig","figure","image"
+]);
+
+function preprocess(text) {
+  text = text.toLowerCase().replace(/[^a-z\s]/g, " ");
+  const words = text.split(/\s+/).filter(w => w && !stopwords.has(w) && w.length >= 3);
+  return words;
+}
+
+function getTFIDF(words) {
+  const freq = {};
+  words.forEach(w => freq[w] = (freq[w] || 0) + 1);
+  const total = words.length;
+  const scores = {};
+  for (let [w, f] of Object.entries(freq)) {
+    scores[w] = f / total;
+  }
+  return scores;
+}
+
+function getRAKE(text) {
+  const phrases = text.toLowerCase().split(/[\.,;:!?]/);
+  const scores = {};
+  phrases.forEach(p => {
+    const words = preprocess(p);
+    const phrase = words.join(" ");
+    if (phrase && !stopwords.has(phrase)) {
+      scores[phrase] = (scores[phrase] || 0) + phrase.split(" ").length;
+    }
+  });
+  return scores;
+}
+
+function extractKeywords() {
+  const text = document.getElementById("inputText").value.trim();
+  const algo = document.getElementById("algorithm").value;
+  const tbody = document.querySelector("#resultTable tbody");
+  tbody.innerHTML = "";
+
+  if (!text) {
+    alert("Please enter some text first!");
+    return;
+  }
+
+  let results = {};
+  if (algo === "tfidf") {
+    results = getTFIDF(preprocess(text));
+  } else {
+    results = getRAKE(text);
+  }
+
+  const sorted = Object.entries(results).sort((a,b) => b[1] - a[1]).slice(0,10);
+
+  sorted.forEach(([word, score]) => {
+    const row = `<tr><td>${word}</td><td>${score.toFixed(3)}</td></tr>`;
+    tbody.insertAdjacentHTML("beforeend", row);
+  });
+
+  document.getElementById("downloadBtn").style.display = sorted.length ? "inline-block" : "none";
+}
+
+function downloadCSV() {
+  const rows = [["Keyword","Score"]];
+  document.querySelectorAll("#resultTable tbody tr").forEach(tr => {
+    const cells = tr.querySelectorAll("td");
+    rows.push([cells[0].innerText, cells[1].innerText]);
+  });
+  const csvContent = rows.map(r => r.join(",")).join("\n");
+  const blob = new Blob([csvContent], {type: "text/csv"});
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "keywords.csv";
+  link.click();
+}
+</script>
+
+</body>
+</html>
