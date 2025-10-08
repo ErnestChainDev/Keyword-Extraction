@@ -98,7 +98,7 @@ If not, visit the displayed URL (usually <code>http://localhost:8501</code>).
 </ul>
 
 <h4>📸 Example Streamlit Interface:</h4>
-<p><i>(Add a screenshot here)</i></p>
+<img src="image.png" alt="Keyword Extraction System" width="600" height="400">
 
 <hr>
 
